@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vista previa: {{TITLE}}</title>
+<style>
+:root {
+  --primary: {{PRIMARY}};
+  --secondary: {{SECONDARY}};
+  --accent: {{ACCENT}};
+  --background: {{BACKGROUND}};
+  --surface: {{SURFACE}};
+  --text: {{TEXT}};
+  --text-on-primary: {{TEXT_ON_PRIMARY}};
+}
+* { box-sizing: border-box; }
+body { margin: 0; display: flex; min-height: 100vh; background: var(--background); color: var(--text); font-family: system-ui, sans-serif; }
+.sidebar { width: 200px; padding: 1.2rem; background: var(--primary); color: var(--text-on-primary); }
+.sidebar h2 { margin: 0 0 1rem; font-size: 1.1rem; }
+.sidebar a { display: block; padding: .4rem 0; color: var(--text-on-primary); text-decoration: none; }
+.main { flex: 1; padding: 1.2rem; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: .6rem; border-bottom: 2px solid var(--primary); }
+.header h1 { margin: 0; font-size: 1.3rem; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1rem; }
+.card { padding: 1rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--secondary); }
+.card .value { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+.alert { padding: .7rem 1rem; margin-bottom: 1rem; border-left: 5px solid var(--accent); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; background: var(--surface); margin-bottom: 1rem; }
+th, td { padding: .5rem .7rem; text-align: left; border-bottom: 1px solid var(--secondary); }
+th { background: var(--secondary); color: var(--text-on-primary); }
+.btn { padding: .5rem 1rem; border: 0; border-radius: 6px; cursor: pointer; font-size: .95rem; }
+.btn-primary { background: var(--primary); color: var(--text-on-primary); }
+.btn-secondary { background: var(--surface); color: var(--text); border: 2px solid var(--secondary); }
+form { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+input { padding: .45rem .6rem; border-radius: 6px; border: 1px solid var(--secondary); background: var(--background); color: var(--text); }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <h2>{{TITLE}}</h2>
+  <a href="#">Resumen</a><a href="#">Reportes</a><a href="#">Usuarios</a><a href="#">Ajustes</a>
+</aside>
+<div class="main">
+  <header class="header"><h1>Panel de control</h1><button class="btn btn-secondary" type="button">Cerrar sesion</button></header>
+  <div class="alert">Aviso: esta es una vista previa con la paleta generada.</div>
+  <section class="cards">
+    <div class="card"><div>Ventas</div><div class="value">1,284</div></div>
+    <div class="card"><div>Usuarios activos</div><div class="value">342</div></div>
+    <div class="card"><div>Satisfaccion</div><div class="value">92%</div></div>
+  </section>
+  <table>
+    <thead><tr><th>Cliente</th><th>Estado</th><th>Monto</th></tr></thead>
+    <tbody>
+      <tr><td>Ana Torres</td><td>Completado</td><td>$120.00</td></tr>
+      <tr><td>Luis Mora</td><td>Pendiente</td><td>$75.50</td></tr>
+      <tr><td>Sofia Rios</td><td>Completado</td><td>$310.00</td></tr>
+    </tbody>
+  </table>
+  <form>
+    <input type="text" placeholder="Buscar cliente">
+    <input type="email" placeholder="Correo">
+    <button class="btn btn-primary" type="button">Guardar</button>
+  </form>
+</div>
+</body>
+</html>

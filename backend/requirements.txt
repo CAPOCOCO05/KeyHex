@@ -1,0 +1,10 @@
+Flask>=3.0
+numpy>=2.0
+pytest>=8.0
+jsonschema>=4.0
+scikit-learn==1.7.2  # 1.9.x: una extension nativa fue bloqueada por Control de aplicaciones de Windows
+joblib>=1.4
+matplotlib>=3.8
+sentence-transformers>=5.0,<6  # transformers 5.x exige `kernels`, bloqueado por Control de aplicaciones de Windows
+transformers>=4.45,<5
+scipy>=1.11

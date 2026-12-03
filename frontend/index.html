@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Generador de Colores</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body style="background: linear-gradient(to right, #194c47, #c5ece9, #3ebeb8, #c5ece9, #58c5bc, #c5ece9, #194c47);"> 
+  <header>
+    <h1 style="color: #61943a; font-size: 3rem; text-align: center; text-shadow: 3px 3px 0px #194c47;">
+      <strong>GENERADOR DE PALETAS DE COLOR</strong>
+    </h1>
+    <h2 style="color: #194c47; font-size: 1.5rem; text-align: center; text-shadow: 3px 3px 0px #c5ece9; margin-top: -1.5rem;">
+      ALGORITMO GENETICO
+    </h2>
+  </header>
+  <br/>
+<div class="container">
+  
+  <div class="card" style="background-color: white; width: max-content;" >
+    <div class="controls">
+      <div class="ctrl-item">
+        <label for="pal-size">Colores:</label>
+        <input type="range" id="pal-size" min="3" max="6" value="5" step="1" />
+        <span class="ctrl-val" id="pal-size-out">5</span>
+      </div>
+      <div class="ctrl-item">
+        <label for="mode-select">Modo:</label>
+        <select id="mode-select">
+          <option value="light" selected>Claro</option>
+          <option value="dark">Oscuro</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="background-color: white;">
+    <div class="card-title">Palabras clave</div>
+    <div class="input-row">
+      <input type="text" id="word-input" placeholder="Escribe una palabra y presiona Enter..." autocomplete="off" maxlength="30" />
+      <button class="btn btn-primary" id="gen-btn" type="button">Generar paleta</button>
+      <button class="btn btn-secondary" id="clear-btn" type="button">Limpiar</button>
+    </div>
+    
+    <div class="chips" id="chips"></div>
+
+    <div id="palette-result" class="hidden" style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+      <div class="card-title">
+        Paleta: 
+      </div>
+      <div class="swatch-row" id="swatch-row"></div>
+      <div class="status" id="status-msg"></div>
+    </div>
+  </div>
+
+  <div id="roles-card" class="card hidden" style="background-color: white;">
+    <div class="card-title">Roles en la interfaz</div>
+    <div id="warnings" class="status"></div>
+    <table class="data-table" id="roles-table">
+      <thead><tr><th>Elemento</th><th>Color</th><th>Por que</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div id="access-card" class="card hidden" style="background-color: white;">
+    <div class="card-title">Accesibilidad (WCAG AA = 4.5:1)</div>
+    <table class="data-table" id="access-table">
+      <thead><tr><th>Texto</th><th>Fondo</th><th>Contraste</th><th>AA</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="status" id="access-note"></div>
+  </div>
+
+  <div id="percept-card" class="card hidden" style="background-color: white;">
+    <div class="card-title">Origen de la emocion por palabra</div>
+    <div id="word-sources"></div>
+  </div>
+
+  <div id="converge-card" class="card hidden" style="background-color: white;">
+    <div class="card-title">Convergencia del algoritmo genetico</div>
+    <canvas id="converge-chart" width="600" height="200"></canvas>
+    <div class="status" id="converge-note"></div>
+  </div>
+
+  <div id="dashboard-card" class="card hidden" style="background-color: white;">
+    <div class="card-title">Dashboard de muestra</div>
+    <iframe id="dashboard-frame" sandbox title="Vista previa del dashboard" style="width:100%;height:420px;border:1px solid var(--border);"></iframe>
+    <div class="status" id="dashboard-note"></div>
+    <button class="btn btn-secondary" id="dashboard-download" type="button">Descargar HTML</button>
+  </div>
+
+  <div id="mono-card" class="card hidden" style="background-color: white;">
+    <div class="card-title">Variaciones monocromaticas</div>
+    <div id="mono-container"></div>
+  </div>
+
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

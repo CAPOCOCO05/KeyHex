@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secretos y configuracion local
+.env
+.vscode/settings.json
+
+# Artefactos regenerables (se recrean con los scripts)
+backend/data/embeddings.npy
+backend/data/embedding_words.json
+results/train_log.txt
+.claude/

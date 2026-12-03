@@ -1,0 +1,9 @@
+emotion,positives_total,pct_total,pct_train,pct_val,pct_test
+anger,1014,9.04,9.02,9.45,8.67
+anticipation,705,6.28,6.39,6.06,6.0
+disgust,864,7.7,7.69,7.84,7.6
+fear,1210,10.78,10.83,10.81,10.51
+joy,573,5.11,5.17,4.99,4.93
+sadness,973,8.67,8.67,8.44,8.91
+surprise,433,3.86,3.86,3.86,3.86
+trust,1028,9.16,9.29,8.97,8.73

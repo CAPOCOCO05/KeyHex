@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Respuesta de POST /api/palette (contrato 001)",
+  "type": "object",
+  "required": ["perception", "palette", "roles", "accessibility", "optimizer", "dashboard"],
+  "properties": {
+    "perception": {
+      "type": "object",
+      "required": ["words", "target_vector", "emotions"],
+      "properties": {
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["word", "source", "vector"],
+            "properties": {
+              "word": {"type": "string"},
+              "source": {"enum": ["lexicon", "model", "none"]},
+              "vector": {"type": "array", "items": {"type": "number"}, "minItems": 8, "maxItems": 8},
+              "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        },
+        "target_vector": {"type": "array", "items": {"type": "number"}, "minItems": 8, "maxItems": 8},
+        "emotions": {"type": "array", "items": {"type": "string"}, "minItems": 8, "maxItems": 8}
+      }
+    },
+    "palette": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["hex", "hsl"],
+        "properties": {
+          "hex": {"$ref": "#/$defs/hex"},
+          "hsl": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "required": ["primary", "secondary", "accent", "background", "surface", "text", "text_on_primary"],
+      "additionalProperties": false,
+      "properties": {
+        "primary": {"$ref": "#/$defs/role"},
+        "secondary": {"$ref": "#/$defs/role"},
+        "accent": {"$ref": "#/$defs/role"},
+        "background": {"$ref": "#/$defs/role"},
+        "surface": {"$ref": "#/$defs/role"},
+        "text": {"$ref": "#/$defs/role"},
+        "text_on_primary": {"$ref": "#/$defs/role"}
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "required": ["pairs", "all_aa"],
+      "properties": {
+        "pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["fg", "bg", "ratio", "aa"],
+            "properties": {
+              "fg": {"type": "string"},
+              "bg": {"type": "string"},
+              "ratio": {"type": "number", "minimum": 1},
+              "aa": {"type": "boolean"}
+            }
+          }
+        },
+        "all_aa": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    },
+    "optimizer": {
+      "type": "object",
+      "required": ["fitness", "fitness_history", "generations_run", "time_ms"],
+      "properties": {
+        "fitness": {"type": "number"},
+        "fitness_history": {"type": "array", "items": {"type": "number"}},
+        "generations_run": {"type": "integer", "minimum": 1},
+        "time_ms": {"type": "integer", "minimum": 0}
+      }
+    },
+    "dashboard": {
+      "type": "object",
+      "required": ["status", "html", "provider", "violations"],
+      "properties": {
+        "status": {"enum": ["ok", "fallback", "skipped", "error"]},
+        "html": {"type": ["string", "null"]},
+        "provider": {"type": ["string", "null"]},
+        "violations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "hex": {"type": "string", "pattern": "^#[0-9a-f]{6}$"},
+    "role": {
+      "type": "object",
+      "required": ["hex", "reason"],
+      "properties": {"hex": {"$ref": "#/$defs/hex"}, "reason": {"type": "string"}}
+    }
+  }
+}

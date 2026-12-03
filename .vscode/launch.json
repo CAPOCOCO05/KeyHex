@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Backend: Flask (python -m backend.run)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "backend.run",
+            "cwd": "${workspaceFolder}",
+            "env": { "FLASK_DEBUG": "0" }
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Frontend: Chrome contra localhost:5000",
+            "url": "http://localhost:5000",
+            "webRoot": "${workspaceFolder}/frontend"
+        }
+    ]
+}
