@@ -13,10 +13,10 @@
 3. Resultado en 4 bloques, en el orden del flujo:
    1. Paleta con HEX copiable (ya existe).
    2. **Roles**: tabla "elemento → color → por qué".
-   3. **Accesibilidad**: pares con su contraste y una marca AA.
+   ~~3. **Accesibilidad**: pares con su contraste y una marca AA.~~ _(retirado de la interfaz por decisión del equipo; la API sigue devolviendo esos datos)_
    4. **Dashboard**: iframe sandbox + botón para descargar el HTML.
-4. Indicadores por palabra: de dónde salió su emoción (léxico, modelo o ninguna).
-5. Gráfica de convergencia del AG (`fitness_history`).
+~~4. Indicadores por palabra: de dónde salió su emoción (léxico, modelo o ninguna).~~ _(retirado de la interfaz por decisión del equipo; la API sigue devolviendo esos datos)_
+~~5. Gráfica de convergencia del AG (`fitness_history`).~~ _(retirado de la interfaz por decisión del equipo; la API sigue devolviendo esos datos)_
 
 ## Mantenimiento
 - `requirements.txt`, quitar imports sin uso, `pytest` en GitHub Actions.

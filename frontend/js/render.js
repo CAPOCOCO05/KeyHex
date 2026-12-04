@@ -1,16 +1,12 @@
-// Vistas del resultado: paleta, variaciones, roles, accesibilidad, percepcion, convergencia y dashboard.
+// Vistas del resultado: paleta, variaciones, roles y dashboard.
 import { hexToHsl, hslToHex, luminance } from "./color.js";
 import { $, makeCell, show } from "./dom.js";
 
-export const RESULT_CARDS = ["roles-card", "access-card", "percept-card", "converge-card",
-                             "dashboard-card", "mono-card"];
+export const RESULT_CARDS = ["roles-card", "dashboard-card", "mono-card"];
 
 const ROLE_LABELS = {
   primary: "Principal", secondary: "Secundario", accent: "Acento",
   background: "Fondo", surface: "Superficie", text: "Texto", text_on_primary: "Texto sobre principal",
-};
-const SOURCE_LABELS = {
-  lexicon: "Lexico NRC", model: "Modelo (embeddings + clasificador)", none: "Sin emocion conocida (ignorada)",
 };
 
 export function hideResults() {
@@ -99,54 +95,8 @@ export function renderRoles(roles) {
   });
 }
 
-export function renderAccessibility(acc) {
-  const body = document.querySelector("#access-table tbody");
-  body.replaceChildren();
-  acc.pairs.forEach(p => {
-    const tr = document.createElement("tr");
-    tr.append(makeCell(ROLE_LABELS[p.fg] || p.fg), makeCell(ROLE_LABELS[p.bg] || p.bg),
-              makeCell(`${p.ratio}:1`), makeCell(p.aa ? "✔ AA" : "✘ No cumple"));
-    body.appendChild(tr);
-  });
-  $("access-note").textContent = acc.note || "";
-}
-
-export function renderWordSources(words) {
-  const box = $("word-sources");
-  box.replaceChildren();
-  words.forEach(w => {
-    const line = document.createElement("div");
-    const conf = w.confidence !== undefined ? ` (confianza ${w.confidence})` : "";
-    line.textContent = `${w.word}: ${SOURCE_LABELS[w.source] || w.source}${conf}`;
-    box.appendChild(line);
-  });
-}
-
 export function renderWarnings(warnings) {
   $("warnings").textContent = warnings.join(" ");
-}
-
-export function renderConvergence(opt) {
-  const canvas = $("converge-chart");
-  const ctx = canvas.getContext("2d");
-  const hist = opt.fitness_history;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const pad = 24, w = canvas.width - 2 * pad, h = canvas.height - 2 * pad;
-  const min = Math.min(...hist), max = Math.max(...hist), span = (max - min) || 1;
-  ctx.strokeStyle = "#194c47";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  hist.forEach((f, i) => {
-    const x = pad + (hist.length > 1 ? (i / (hist.length - 1)) * w : 0);
-    const y = pad + h - ((f - min) / span) * h;
-    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-  });
-  ctx.stroke();
-  ctx.fillStyle = "#444";
-  ctx.font = "11px sans-serif";
-  ctx.fillText(max.toFixed(3), 2, pad);
-  ctx.fillText(min.toFixed(3), 2, pad + h);
-  $("converge-note").textContent = `${opt.generations_run} generaciones · fitness final ${opt.fitness}`;
 }
 
 export function renderDashboard(dash) {

@@ -21,13 +21,10 @@ async function generatePalette() {
     view.renderPalette(hexes);
     view.renderMonochromatic(hexes);
     view.renderRoles(data.roles);
-    view.renderAccessibility(data.accessibility);
-    view.renderWordSources(data.perception.words);
-    view.renderConvergence(data.optimizer);
     view.renderWarnings(data.warnings || []);
     view.renderDashboard(data.dashboard);
     show("palette-result");
-    ["roles-card", "access-card", "percept-card", "converge-card", "mono-card"].forEach(id => show(id));
+    ["roles-card", "mono-card"].forEach(id => show(id));
     setStatus(`Generado en ${data.optimizer.time_ms}ms`);
   } catch (err) {
     setStatus(`Error: ${err.message}`);
