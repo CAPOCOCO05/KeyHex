@@ -94,12 +94,19 @@ def mean(rows: list, key: str) -> float:
     return statistics.fmean(values) if values else float("nan")
 
 
+def _fmt(v):
+    #4 decimales, pero conserva cifras significativas en valores muy pequenos (p-valores)
+    if isinstance(v, float) and v == v and v != 0 and abs(v) < 1e-3:
+        return float(f"{v:.3g}")
+    return round(v, 4) if isinstance(v, float) else v
+
+
 def write_csv(path, fields: list, rows: list) -> None:
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         for row in rows:
-            writer.writerow({k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()})
+            writer.writerow({k: _fmt(v) for k, v in row.items()})
 
 
 def summarize(rows: list) -> list[dict]:
@@ -181,7 +188,24 @@ def run_dashboard_experiment(cases: list, lexicon: dict, predictor) -> None:
         for variant in ("zero_shot", "few_shot"):
             generate_dashboard(roles_hex, words, client, variant, settings.timeout_s,
                                run_logger=lambda row: append_llm_run(LLM_RUNS_CSV, row))
-        print(f"[dashboard] {case_id} listo")
+        print(f"[dashboard] {case_id} listo", flush=True)
+    summarize_llm_runs(LLM_RUNS_CSV)
+
+
+def summarize_llm_runs(path) -> None:
+    """Tasa de dashboards validos al primer intento y final, por variante de prompt."""
+    with open(path, encoding="utf-8") as f:
+        runs = list(csv.DictReader(f))
+    out = []
+    for variant in sorted({r["prompt_variant"] for r in runs}):
+        group = [r for r in runs if r["prompt_variant"] == variant]
+        rate = lambda key: 100.0 * sum(r[key] == "True" for r in group) / len(group)
+        out.append({"prompt_variant": variant, "runs": len(group),
+                    "valid_first_try_pct": rate("valid_first_try"), "valid_final_pct": rate("valid_final"),
+                    "avg_time_s": statistics.fmean(float(r["time_s"]) for r in group),
+                    "avg_off_palette": statistics.fmean(float(r["off_palette_colors"] or 0) for r in group)})
+        print(out[-1])
+    write_csv(RESULTS_DIR / "llm_summary.csv", list(out[0]), out)
 
 
 def main() -> None:
@@ -190,6 +214,8 @@ def main() -> None:
     parser.add_argument("--runs", type=int, default=10, help="corridas por caso y variante")
     parser.add_argument("--limit-cases", type=int, default=0, help="usar solo los primeros N casos")
     parser.add_argument("--dashboard", action="store_true", help="tambien evaluar el dashboard con el LLM")
+    parser.add_argument("--only-dashboard", action="store_true",
+                        help="solo el experimento del dashboard (no repite los de paleta)")
     args = parser.parse_args()
 
     load_dotenv()
@@ -197,6 +223,10 @@ def main() -> None:
     cases = all_cases()[:args.limit_cases or None]
     seeds = [args.seed + i for i in range(args.runs)]
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    if args.only_dashboard:
+        run_dashboard_experiment(cases, lexicon, predictor)
+        return
 
     rows, start = [], time.perf_counter()
     for i, case in enumerate(cases, 1):

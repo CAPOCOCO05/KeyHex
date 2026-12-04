@@ -9,7 +9,7 @@ from backend.app.services.dashboard.fallback import render_fallback
 from backend.app.services.dashboard.prompt import build_prompt
 from backend.app.services.dashboard.validator import extract_html, validate_dashboard
 
-TOTAL_BUDGET_S = 35.0  # deja margen para cumplir "flujo completo < 40 s con LLM"
+TOTAL_BUDGET_S = 35.0  # por defecto, deja margen para cumplir "flujo completo < 40 s con LLM"
 
 
 def _result(status, html, provider, violations, message=None) -> dict:
@@ -30,7 +30,7 @@ def _attempt(client, prompt: str, allowed: list[str], timeout: float) -> tuple:
 
 def generate_dashboard(roles_hex: dict, words: list[str], client, variant: str = "zero_shot",
                        timeout_s: float = 30.0, run_logger=None,
-                       clock=time.monotonic) -> dict:
+                       clock=time.monotonic, total_budget_s: float = TOTAL_BUDGET_S) -> dict:
     """Devuelve el bloque `dashboard` del contrato 001. Nunca lanza por fallos del LLM."""
     if client is None:
         return _result("fallback", render_fallback(roles_hex, words), None, [],
@@ -39,7 +39,7 @@ def generate_dashboard(roles_hex: dict, words: list[str], client, variant: str =
     allowed, start = list(roles_hex.values()), clock()
     errors, attempts, tokens, valid_first, validation, llm_error = None, 0, 0, False, None, None
     while attempts < 2:
-        remaining = TOTAL_BUDGET_S - (clock() - start)
+        remaining = total_budget_s - (clock() - start)
         if attempts and remaining < 5:
             break
         attempts += 1

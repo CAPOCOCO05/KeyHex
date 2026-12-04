@@ -37,6 +37,7 @@ class LLMSettings:
     base_url: str
     api_key: str
     timeout_s: float
+    total_budget_s: float  # tiempo total para intento + reintento
     prompt_variant: str  # "zero_shot" | "few_shot"
 
 
@@ -49,5 +50,6 @@ def get_llm_settings() -> LLMSettings:
         base_url=os.environ.get("LLM_BASE_URL", default_url).rstrip("/"),
         api_key=os.environ.get("LLM_API_KEY", ""),
         timeout_s=float(os.environ.get("LLM_TIMEOUT_S", "30")),
+        total_budget_s=float(os.environ.get("LLM_TOTAL_BUDGET_S", "35")),
         prompt_variant=os.environ.get("LLM_PROMPT_VARIANT", "zero_shot"),
     )

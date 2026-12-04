@@ -168,7 +168,7 @@ def test_nunca_se_muestra_html_con_script_ni_color_ajeno():
 # --- clientes ----------------------------------------------------------------
 
 def _settings(provider, key=""):
-    return LLMSettings(provider, "m", "http://localhost:1", key, 1.0, "zero_shot")
+    return LLMSettings(provider, "m", "http://localhost:1", key, 1.0, 35.0, "zero_shot")
 
 
 def test_build_client_segun_proveedor():
@@ -181,3 +181,10 @@ def test_build_client_segun_proveedor():
 def test_cliente_sin_servicio_da_error_accionable():
     with pytest.raises(LLMError, match="LLM_BASE_URL"):
         OllamaClient(_settings("ollama")).generate("hola", 1.0)
+
+
+def test_presupuesto_total_configurable_evita_el_reintento():
+    ticks = iter([0.0, 0.0, 100.0, 100.0, 100.0, 100.0])  # el primer intento "tarda" 100 s
+    client = FakeClient([good_html("a{color:#ff0000}"), good_html()])
+    out = generate_dashboard(ROLES, ["x"], client, clock=lambda: next(ticks), total_budget_s=50.0)
+    assert len(client.prompts) == 1 and out["status"] == "fallback"

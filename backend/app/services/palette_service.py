@@ -32,8 +32,9 @@ def _dashboard_block(params: dict, roles: dict, llm_client, llm_settings) -> dic
     roles_hex = {role: info["hex"] for role, info in roles.items()}
     variant = llm_settings.prompt_variant if llm_settings else "zero_shot"
     timeout = llm_settings.timeout_s if llm_settings else 30.0
+    budget = llm_settings.total_budget_s if llm_settings else 35.0
     return generate_dashboard(roles_hex, params["words"], llm_client, variant, timeout,
-                              run_logger=partial(append_llm_run, LLM_RUNS_CSV))
+                              run_logger=partial(append_llm_run, LLM_RUNS_CSV), total_budget_s=budget)
 
 
 def build_palette_response(params: dict, lexicon: dict, predictor=None,
