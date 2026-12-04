@@ -1,0 +1,11 @@
+case_id,category,words,coherence_v2,probable_cause
+emocion_fuerte-1,emocion_fuerte,terror oscuridad,0.4601,anclas color-emocion hechas a mano limitan la coherencia
+contradictorias-1,contradictorias,calma peligro,0.5293,contradiccion emocional
+emocion_fuerte-4,emocion_fuerte,tristeza soledad,0.5939,anclas color-emocion hechas a mano limitan la coherencia
+emocion_fuerte-3,emocion_fuerte,ira venganza,0.5997,anclas color-emocion hechas a mano limitan la coherencia
+contradictorias-4,contradictorias,miedo diversion,0.7411,contradiccion emocional
+fuera_del_lexico-5,fuera_del_lexico,criptomoneda blockchain,0.7441,anclas color-emocion hechas a mano limitan la coherencia
+emocion_fuerte-2,emocion_fuerte,alegria fiesta,0.8174,anclas color-emocion hechas a mano limitan la coherencia
+dominio_software-1,dominio_software,banco finanzas,0.8321,anclas color-emocion hechas a mano limitan la coherencia
+contradictorias-3,contradictorias,paz guerra,0.8327,contradiccion emocional
+ruido-3,ruido,sad dark,0.8458,anclas color-emocion hechas a mano limitan la coherencia

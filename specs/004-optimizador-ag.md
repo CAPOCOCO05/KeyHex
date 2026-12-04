@@ -18,4 +18,4 @@ Conservar el AG de `genetic_palette.py` como optimizador de la utilidad del agen
 - [x] Misma semilla y misma entrada → misma paleta (prueba automática). _(`tests/test_genetic.py`)_
 - [x] `hue_variety([(350,..),(10,..)])` es baja; `hue_variety([(0,..),(180,..)])` es alta.
 - [x] Tiempo medio < 4 s para 5 colores (hoy 8 a 15 s). _(≈1–4 s según la carga de la máquina; medir con calma en 008)_
-- [ ] En 30 corridas, el fitness final medio supera al de una paleta aleatoria con diferencia significativa (lo mide 008).
+- [x] En 30 corridas, el fitness final medio supera al de una paleta aleatoria con diferencia significativa (lo mide 008). _(V2 0.86 vs. V0 0.71, Wilcoxon p < 0.001, 30 casos × 3 semillas; `results/experiments_stats.csv`)_

@@ -35,5 +35,5 @@
 - `results/*.csv` con todas las corridas, `notebooks/analisis.ipynb` con tablas y gráficas listas para el reporte.
 
 ## Criterios de aceptación
-- [ ] Un solo comando (`python run_experiments.py --seed 42`) regenera todos los CSV.
+- [x] Un solo comando (`python run_experiments.py --seed 42`) regenera todos los CSV. _(`python -m backend.scripts.run_experiments --seed 42`)_
 - [ ] Cada métrica tiene una tabla o gráfica y un párrafo de interpretación en el borrador del reporte.

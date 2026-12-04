@@ -1,0 +1,5 @@
+comparison,metric,n_cases,mean_V2,mean_other,median_diff,wilcoxon_p
+V2 vs V0_aleatoria,coherence,30,0.8425,0.8083,0.0194,1.86e-09
+V2 vs V0_aleatoria,fitness,30,0.8603,0.7052,0.1475,1.86e-09
+V2 vs V1_original,coherence,30,0.8425,0.8713,-0.0383,0.0961
+V2 vs V1_original,fitness,30,0.8603,0.7307,0.123,1.86e-09

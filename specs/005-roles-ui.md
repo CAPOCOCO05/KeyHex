@@ -16,6 +16,6 @@ Decir qué color usar para cada elemento: `primary` (botones principales), `seco
 5. Respetar `mode: light | dark`.
 
 ## Criterios de aceptación
-- [ ] En los 30 casos de 008, el 100 % de los pares de texto cumple AA o la respuesta marca `all_aa=false` con explicación.
+- [x] En los 30 casos de 008, el 100 % de los pares de texto cumple AA o la respuesta marca `all_aa=false` con explicación. _(90 de 90 corridas con `all_aa=true`)_
 - [x] Ningún `hex` en `roles` está fuera de la paleta o de sus variantes de tono. _(`tests/test_roles.py`)_
 - [x] Prueba con una paleta conocida produce la asignación esperada.
