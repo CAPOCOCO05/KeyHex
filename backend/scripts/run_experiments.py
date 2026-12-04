@@ -187,7 +187,8 @@ def run_dashboard_experiment(cases: list, lexicon: dict, predictor) -> None:
         roles_hex = {k: v["hex"] for k, v in roles.items()}
         for variant in ("zero_shot", "few_shot"):
             generate_dashboard(roles_hex, words, client, variant, settings.timeout_s,
-                               run_logger=lambda row: append_llm_run(LLM_RUNS_CSV, row))
+                               run_logger=lambda row: append_llm_run(LLM_RUNS_CSV, row),
+                               total_budget_s=settings.total_budget_s)
         print(f"[dashboard] {case_id} listo", flush=True)
     summarize_llm_runs(LLM_RUNS_CSV)
 
