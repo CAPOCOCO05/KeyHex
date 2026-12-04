@@ -19,7 +19,31 @@
       min-height: 100vh;
     }
     
-    .container { max-width: 720px; margin: 0 auto; }
+    /* Dos columnas: controles y resultados a la izquierda, dashboard de ejemplo a la derecha */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(340px, 520px) minmax(0, 1fr);
+      gap: 1.25rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      align-items: start;
+    }
+    .col-right { position: sticky; top: 1rem; }
+    #dashboard-frame {
+      width: 100%;
+      height: calc(100vh - 11rem);
+      min-height: 520px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #fff;
+    }
+    #dashboard-download { margin-top: .75rem; }
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: 1fr; }
+      .col-right { position: static; }
+      #dashboard-frame { height: 520px; }
+    }
 
     .card {
       background: var(--surface);

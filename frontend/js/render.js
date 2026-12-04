@@ -2,7 +2,7 @@
 import { hexToHsl, hslToHex, luminance } from "./color.js";
 import { $, makeCell, show } from "./dom.js";
 
-export const RESULT_CARDS = ["roles-card", "dashboard-card", "mono-card"];
+export const RESULT_CARDS = ["roles-card", "mono-card"];
 
 const ROLE_LABELS = {
   primary: "Principal", secondary: "Secundario", accent: "Acento",
@@ -12,6 +12,7 @@ const ROLE_LABELS = {
 export function hideResults() {
   show("palette-result", false);
   RESULT_CARDS.forEach(id => show(id, false));
+  resetDashboard();
 }
 
 function copyHex(hex, idx) {
@@ -99,12 +100,30 @@ export function renderWarnings(warnings) {
   $("warnings").textContent = warnings.join(" ");
 }
 
-export function renderDashboard(dash) {
-  if (!dash.html) { show("dashboard-card", false); return; }
-  show("dashboard-card", true);
-  $("dashboard-frame").srcdoc = dash.html;  // iframe con sandbox (sin scripts)
-  const labels = { ok: `Generado por ${dash.provider}`, fallback: dash.message || "Plantilla fija" };
-  $("dashboard-note").textContent = labels[dash.status] || "";
+// El dashboard es solo una imagen de ejemplo: nada dentro del iframe debe responder a clics.
+const INERT_STYLE = "<style>a,button,input,select,textarea,label,summary{pointer-events:none!important;cursor:default!important}</style>";
+
+export function makeInert(html) {
+  return /<\/head>/i.test(html) ? html.replace(/<\/head>/i, `${INERT_STYLE}</head>`) : INERT_STYLE + html;
+}
+
+export function resetDashboard() {
+  show("dashboard-placeholder", true);
+  show("dashboard-frame", false);
+  show("dashboard-download", false);
+  $("dashboard-frame").srcdoc = "";
+  $("dashboard-note").textContent = "";
+}
+
+// Muestra el HTML del dashboard en el iframe con sandbox (sin scripts). `note` reemplaza la nota por defecto.
+export function renderDashboard(dash, note) {
+  if (!dash.html) { resetDashboard(); return; }
+  show("dashboard-placeholder", false);
+  show("dashboard-frame", true);
+  show("dashboard-download", true);
+  $("dashboard-frame").srcdoc = makeInert(dash.html);
+  const defaults = { ok: `Generado por ${dash.provider}`, fallback: dash.message || "Plantilla fija" };
+  $("dashboard-note").textContent = note ?? defaults[dash.status] ?? "";
   $("dashboard-download").onclick = () => {
     const url = URL.createObjectURL(new Blob([dash.html], { type: "text/html" }));
     const a = Object.assign(document.createElement("a"), { href: url, download: "dashboard.html" });
