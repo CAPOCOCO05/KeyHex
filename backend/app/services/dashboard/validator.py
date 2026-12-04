@@ -118,13 +118,17 @@ class _Sanitizer(HTMLParser):
             name, value = name.lower(), value or ""
             if name.startswith("on") or name in ("srcdoc", "src", "srcset", "action", "formaction"):
                 continue
-            if name == "href" and not value.startswith("#"):
-                value = "#"
+            if name == "href":
+                continue  # un enlace dentro del iframe navegaria a la pagina de la app: el dashboard es inerte
+            if tag == "button" and name == "type":
+                continue  # se fuerza type="button" mas abajo (nada de submit/reset)
             if name == "style":
                 self.scan.css.append("x{" + value + "}")
             if name in ("class", "id"):
                 self.scan.class_tokens += value.lower().split()
             kept.append(f' {name}="{html_lib.escape(value, quote=True)}"')
+        if tag == "button":
+            kept.append(' type="button"')
         return "".join(kept)
 
     def handle_starttag(self, tag, attrs):
@@ -199,8 +203,34 @@ def _missing_components(scan: _Scan) -> list[str]:
     return [name for name, ok in checks.items() if not ok]
 
 
-def validate_dashboard(raw_html: str, allowed_hexes: list[str]) -> DashboardValidation:
-    """Sanea y valida el HTML. `allowed_hexes`: los hex de `roles` (unicos colores permitidos)."""
+VAR_RE = re.compile(r"var\(\s*--([a-z0-9-]+)")
+MIN_ROLES_USED = 5  # el dashboard debe verse con la paleta, no solo declararla
+
+
+def used_roles(css: str, roles_hex: dict) -> set:
+    """Roles que se usan de verdad en declaraciones (no solo se definen como --variable)."""
+    hex_to_roles = {}
+    for role, hex_ in roles_hex.items():
+        hex_to_roles.setdefault(hex_.lower(), set()).add(role)
+    used = set()
+    for prop, value in _declarations(css):
+        if prop.startswith("--"):
+            continue  # definir la variable no cuenta como usarla
+        for name in VAR_RE.findall(value.lower()):
+            role = name.replace("-", "_")
+            if role in roles_hex:
+                used.add(role)
+        for token in HEX_RE.findall(value):
+            used |= hex_to_roles.get(_expand_hex(token), set())
+    return used
+
+
+def validate_dashboard(raw_html: str, allowed_hexes: list[str],
+                       roles_hex: dict | None = None) -> DashboardValidation:
+    """Sanea y valida el HTML. `allowed_hexes`: los hex de `roles` (unicos colores permitidos).
+
+    Con `roles_hex` ademas exige que el dashboard use al menos MIN_ROLES_USED roles.
+    """
     allowed = {h.lower() for h in allowed_hexes}
     parser = _Sanitizer()
     parser.feed(raw_html)
@@ -215,6 +245,12 @@ def validate_dashboard(raw_html: str, allowed_hexes: list[str]) -> DashboardVali
     if off:
         violations.append("Colores fuera de la paleta permitida: " + ", ".join(off)
                           + ". Usa solo var(--nombre) con los colores definidos.")
+    if roles_hex is not None:
+        used = used_roles("\n".join(scan.css), roles_hex)
+        if len(used) < MIN_ROLES_USED:
+            violations.append(f"El dashboard casi no usa los colores de la paleta ({len(used)} de "
+                              f"{len(roles_hex)} roles). Aplica var(--primary), var(--background), "
+                              "var(--surface), var(--text) y var(--accent) en los estilos.")
     missing = _missing_components(scan)
     if missing:
         violations.append("Faltan componentes: " + ", ".join(missing) + ".")

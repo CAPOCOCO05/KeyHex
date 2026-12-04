@@ -188,3 +188,52 @@ def test_presupuesto_total_configurable_evita_el_reintento():
     client = FakeClient([good_html("a{color:#ff0000}"), good_html()])
     out = generate_dashboard(ROLES, ["x"], client, clock=lambda: next(ticks), total_budget_s=50.0)
     assert len(client.prompts) == 1 and out["status"] == "fallback"
+
+
+# --- el dashboard debe usar la paleta, no solo declararla ---------------------
+
+def _root_vars():
+    return ":root{" + ";".join(f"--{r.replace('_', '-')}:{h}" for r, h in ROLES.items()) + "}"
+
+
+def test_declarar_variables_sin_usarlas_no_cuenta():
+    html = good_html(_root_vars()).replace("color:#0b1512", "").replace(".card{background:#e3ece9}", "") \
+                                  .replace(".btn-primary{background:#1f6f5c;color:#ffffff}", "") \
+                                  .replace("background:var(--background)", "")
+    result = validate_dashboard(html, ALLOWED, ROLES)
+    assert not result.valid and any("casi no usa los colores" in v for v in result.violations)
+
+
+def test_usar_la_paleta_con_var_o_hex_es_valido():
+    html = good_html(_root_vars() + "a{color:var(--accent)}b{border-color:var(--text-on-primary)}")
+    assert validate_dashboard(html, ALLOWED, ROLES).valid
+
+
+def test_dashboard_gris_se_rechaza_y_la_plantilla_usa_todos_los_roles():
+    plain = good_html().replace("#0b1512", "#e3ece9").replace("var(--background)", "#e3ece9") \
+                       .replace("#1f6f5c", "#e3ece9").replace("#ffffff", "#e3ece9")
+    assert not validate_dashboard(plain, ALLOWED, ROLES).valid
+    assert validate_dashboard(render_fallback(ROLES, ["x"]), ALLOWED, ROLES).valid
+
+
+def test_servicio_reintenta_si_no_usa_la_paleta():
+    plain = good_html().replace("#0b1512", "#e3ece9").replace("var(--background)", "#e3ece9") \
+                       .replace("#1f6f5c", "#e3ece9").replace("#ffffff", "#e3ece9")
+    client = FakeClient([plain, good_html()])
+    out = generate_dashboard(ROLES, ["x"], client)
+    assert out["status"] == "ok" and "casi no usa los colores" in client.prompts[1]
+
+
+# --- el dashboard es inerte: nada navega ni envia -----------------------------
+
+def test_dashboard_sin_enlaces_ni_botones_de_envio():
+    dirty = good_html(extra_body='<a href="#">x</a><a href="https://e.com">y</a>'
+                                 '<form action="/x"><button>Enviar</button><button type="submit">S</button></form>')
+    clean = validate_dashboard(dirty, ALLOWED, ROLES).html.lower()
+    assert "href" not in clean and "action" not in clean and "submit" not in clean
+    assert clean.count('type="button"') == clean.count("<button")
+
+
+def test_plantilla_de_respaldo_no_tiene_enlaces_navegables():
+    html = render_fallback(ROLES, ["x"]).lower()
+    assert "href" not in html and "<form" in html  # el formulario se muestra pero no envia (iframe sandbox)

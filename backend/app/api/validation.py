@@ -1,4 +1,5 @@
-"""Validacion de la entrada de POST /api/palette (contrato 001)."""
+"""Validacion de la entrada de POST /api/palette (contrato 001) y /api/dashboard."""
+import re
 
 MAX_WORDS = 10
 MAX_WORD_LENGTH = 30
@@ -64,3 +65,27 @@ def validate_palette_request(data) -> dict:
         "seed": seed,
         "generate_dashboard": generate_dashboard,
     }
+
+
+ROLE_NAMES = ("primary", "secondary", "accent", "background", "surface", "text", "text_on_primary")
+HEX_PATTERN = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+
+def validate_dashboard_request(data) -> dict:
+    """Valida el cuerpo de POST /api/dashboard: los 7 roles (hex), palabras y `use_llm`."""
+    if not isinstance(data, dict):
+        raise ValidationError("El cuerpo debe ser un objeto JSON con 'roles' y 'words'.")
+    roles = data.get("roles")
+    if not isinstance(roles, dict):
+        raise ValidationError("'roles' debe ser un objeto con los 7 roles de interfaz.")
+    missing = [r for r in ROLE_NAMES if r not in roles]
+    if missing:
+        raise ValidationError("Faltan roles: " + ", ".join(missing) + ".")
+    for role in ROLE_NAMES:
+        if not isinstance(roles[role], str) or not HEX_PATTERN.match(roles[role]):
+            raise ValidationError(f"El rol '{role}' debe ser un color HEX con formato #rrggbb.")
+    use_llm = data.get("use_llm", True)
+    if not isinstance(use_llm, bool):
+        raise ValidationError("'use_llm' debe ser verdadero o falso.")
+    return {"roles": {r: roles[r].lower() for r in ROLE_NAMES},
+            "words": _validate_words(data.get("words")), "use_llm": use_llm}

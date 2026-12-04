@@ -109,3 +109,23 @@ def test_dashboard_de_respaldo_en_la_respuesta(client, schema):
     assert data["dashboard"]["status"] == "fallback" and "<table" in data["dashboard"]["html"]
     assert post(client, {"words": ["salud"], "seed": 3, "generate_dashboard": False}
                 ).get_json()["dashboard"]["status"] == "skipped"
+
+
+ROLES_BODY = {"primary": "#1f6f5c", "secondary": "#3b5bdb", "accent": "#c92a63", "background": "#f6f8f7",
+              "surface": "#e3ece9", "text": "#0b1512", "text_on_primary": "#ffffff"}
+
+
+def test_endpoint_dashboard_devuelve_plantilla_con_los_colores(client):
+    r = client.post("/api/dashboard", json={"roles": ROLES_BODY, "words": ["salud"], "use_llm": False})
+    data = r.get_json()
+    assert r.status_code == 200 and data["status"] == "fallback"
+    assert "#1f6f5c" in data["html"] and "#c92a63" in data["html"]
+
+
+@pytest.mark.parametrize("body", [
+    {}, {"roles": {}, "words": ["a"]}, {"roles": dict(ROLES_BODY, primary="rojo"), "words": ["a"]},
+    {"roles": dict(ROLES_BODY, text="#fff"), "words": ["a"]}, {"roles": ROLES_BODY, "words": []},
+    {"roles": ROLES_BODY, "words": ["a"], "use_llm": "si"},
+])
+def test_endpoint_dashboard_valida_entrada(client, body):
+    assert client.post("/api/dashboard", json=body).status_code == 400

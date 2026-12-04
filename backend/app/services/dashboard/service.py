@@ -19,13 +19,13 @@ def _result(status, html, provider, violations, message=None) -> dict:
     return out
 
 
-def _attempt(client, prompt: str, allowed: list[str], timeout: float) -> tuple:
+def _attempt(client, prompt: str, allowed: list[str], roles_hex: dict, timeout: float) -> tuple:
     """Una llamada al LLM. Devuelve (validacion|None, tokens, mensaje_de_error|None)."""
     try:
         response = client.generate(prompt, timeout)
     except LLMError as exc:
         return None, None, str(exc)
-    return validate_dashboard(extract_html(response.text), allowed), response.tokens, None
+    return validate_dashboard(extract_html(response.text), allowed, roles_hex), response.tokens, None
 
 
 def generate_dashboard(roles_hex: dict, words: list[str], client, variant: str = "zero_shot",
@@ -44,7 +44,8 @@ def generate_dashboard(roles_hex: dict, words: list[str], client, variant: str =
             break
         attempts += 1
         prompt = build_prompt(roles_hex, words, variant, errors)
-        validation, used, llm_error = _attempt(client, prompt, allowed, min(timeout_s, remaining))
+        validation, used, llm_error = _attempt(client, prompt, allowed, roles_hex,
+                                               min(timeout_s, remaining))
         tokens += used or 0
         if llm_error or validation.valid:
             valid_first = attempts == 1 and validation is not None and validation.valid
