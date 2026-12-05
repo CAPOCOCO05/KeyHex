@@ -43,6 +43,8 @@ pytest -q                        # pruebas
 
 Opcional: copia `.env.example` a `.env` para activar el LLM (`LLM_PROVIDER=ollama|openai`). Sin LLM se
 muestra una plantilla fija de dashboard con los colores de los roles.
+Con modelos locales pequeños en CPU (p. ej. `llama2` 7B) el dashboard del LLM casi nunca pasa la
+validación y se usa la plantilla fija; el sistema funciona igual. Ver `results/llm_summary.csv`.
 
 ## Comandos útiles (desde la raíz)
 

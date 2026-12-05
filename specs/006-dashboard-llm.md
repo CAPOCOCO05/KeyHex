@@ -26,4 +26,4 @@ Mostrar cómo se vería la paleta en un sistema real: un panel con barra lateral
 ## Criterios de aceptación
 - [x] Sin API configurada, el sistema responde con `status: "fallback"` y el dashboard se ve. _(`backend/tests/test_dashboard.py`)_
 - [x] Ningún dashboard mostrado contiene colores fuera de la lista permitida ni `<script>`. _(validador + sanear; pruebas con LLM falso)_
-- [ ] Tasa de dashboards válidos al primer intento reportada en `results/llm_runs.csv`.
+- [x] Tasa de dashboards válidos al primer intento reportada en `results/llm_runs.csv`. _(`llama2` 7B en CPU: **0 de 6** válidos (3 casos × zero-shot y con ejemplo; `results/llm_summary.csv`). En el diagnóstico, `llama2` declara las variables CSS en `:root` pero nunca las usa; el sistema siempre cayó a la plantilla fija con la paleta. Un modelo de mayor capacidad podría mejorar la tasa.)_

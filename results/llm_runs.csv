@@ -1,0 +1,7 @@
+provider,prompt_variant,valid_first_try,valid_final,attempts,off_palette_colors,missing_components,time_s,tokens,status
+ollama:llama2,zero_shot,False,False,2,,,250.22,935,fallback
+ollama:llama2,few_shot,False,False,2,0,3,155.18,2077,fallback
+ollama:llama2,zero_shot,False,False,1,,,152.07,,fallback
+ollama:llama2,few_shot,False,False,2,0,3,174.64,2102,fallback
+ollama:llama2,zero_shot,False,False,2,,,283.26,1004,fallback
+ollama:llama2,few_shot,False,False,2,1,3,218.8,2320,fallback

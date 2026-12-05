@@ -1,0 +1,3 @@
+prompt_variant,runs,valid_first_try_pct,valid_final_pct,avg_time_s,avg_off_palette
+few_shot,3,0.0,0.0,182.8733,0.3333
+zero_shot,3,0.0,0.0,228.5167,0.0
