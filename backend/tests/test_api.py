@@ -89,7 +89,7 @@ def test_health(client):
 
 
 @pytest.mark.parametrize("path,needle", [
-    ("/", "GENERADOR DE PALETAS"), ("/css/style.css", ".card"), ("/js/main.js", "requestPalette"),
+    ("/", "KeyHex"), ("/css/style.css", ".card"), ("/js/main.js", "requestPalette"),
     ("/js/render.js", "renderRoles"),
 ])
 def test_frontend_se_sirve_como_estaticos(client, path, needle):

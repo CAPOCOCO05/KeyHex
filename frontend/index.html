@@ -2,24 +2,24 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Generador de Colores</title>
+  <title>KeyHex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body style="background: linear-gradient(to right, #194c47, #c5ece9, #3ebeb8, #c5ece9, #58c5bc, #c5ece9, #194c47);"> 
-  <header>
-    <h1 style="color: #61943a; font-size: 3rem; text-align: center; text-shadow: 3px 3px 0px #194c47;">
-      <strong>GENERADOR DE PALETAS DE COLOR</strong>
-    </h1>
-    <h2 style="color: #194c47; font-size: 1.5rem; text-align: center; text-shadow: 3px 3px 0px #c5ece9; margin-top: -1.5rem;">
-      ALGORITMO GENETICO
-    </h2>
+<body>
+  <div class="edge-strip edge-left" id="edge-left" aria-hidden="true"></div>
+  <div class="edge-strip edge-right" id="edge-right" aria-hidden="true"></div>
+  <header class="navbar">
+    <h1 class="navbar-brand">KeyHex</h1>
+    <span class="navbar-tagline">Paletas de color a partir de palabras</span>
   </header>
-  <br/>
 <div class="layout">
 
   <div class="col-left">
-    <div class="card" style="background-color: white; width: max-content;" >
+    <div class="card">
       <div class="controls">
         <div class="ctrl-item">
           <label for="pal-size">Colores:</label>
@@ -36,7 +36,7 @@
       </div>
     </div>
 
-    <div class="card" style="background-color: white;">
+    <div class="card">
       <div class="card-title">Palabras clave</div>
       <div class="input-row">
         <input type="text" id="word-input" placeholder="Escribe una palabra y presiona Enter..." autocomplete="off" maxlength="30" />
@@ -46,7 +46,7 @@
 
       <div class="chips" id="chips"></div>
 
-      <div id="palette-result" class="hidden" style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+      <div id="palette-result" class="hidden palette-result">
         <div class="card-title">
           Paleta:
         </div>
@@ -55,7 +55,7 @@
       </div>
     </div>
 
-    <div id="roles-card" class="card hidden" style="background-color: white;">
+    <div id="roles-card" class="card hidden">
       <div class="card-title">Roles en la interfaz</div>
       <div id="warnings" class="status"></div>
       <table class="data-table" id="roles-table">
@@ -64,14 +64,14 @@
       </table>
     </div>
 
-    <div id="mono-card" class="card hidden" style="background-color: white;">
+    <div id="mono-card" class="card hidden">
       <div class="card-title">Variaciones monocromaticas</div>
       <div id="mono-container"></div>
     </div>
   </div>
 
   <aside class="col-right">
-    <div id="dashboard-card" class="card" style="background-color: white;">
+    <div id="dashboard-card" class="card">
       <div class="card-title">Ejemplo visual: dashboard con tu paleta</div>
       <div id="dashboard-placeholder" class="placeholder-text">
         Genera una paleta para ver aqui como se veria en un sistema real.

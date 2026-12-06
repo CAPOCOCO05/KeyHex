@@ -9,7 +9,19 @@ const ROLE_LABELS = {
   background: "Fondo", surface: "Superficie", text: "Texto", text_on_primary: "Texto sobre principal",
 };
 
+// Margen lateral: degradado vertical difuminado que cicla por los colores de la paleta (o una muestra neutra).
+const DEFAULT_STRIP_COLORS = ["#d9d5cc", "#b8b2a7", "#8e8a82", "#c9c2b4", "#a39e94", "#e4e0d6"];
+const STRIP_STOPS = 12;
+
+export function renderEdgeStrips(colors = DEFAULT_STRIP_COLORS) {
+  [["edge-left", 0], ["edge-right", Math.floor(colors.length / 2) + 1]].forEach(([id, offset]) => {
+    const stops = Array.from({ length: STRIP_STOPS }, (_, i) => colors[(i + offset) % colors.length]);
+    $(id).style.background = `linear-gradient(to bottom, ${stops.join(", ")})`;
+  });
+}
+
 export function hideResults() {
+  renderEdgeStrips();
   show("palette-result", false);
   RESULT_CARDS.forEach(id => show(id, false));
   resetDashboard();
@@ -23,6 +35,7 @@ function copyHex(hex, idx) {
 }
 
 export function renderPalette(hexes) {
+  renderEdgeStrips(hexes);
   const row = $("swatch-row");
   row.replaceChildren();
   hexes.forEach((hex, i) => {

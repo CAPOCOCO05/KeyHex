@@ -68,4 +68,5 @@ $("gen-btn").addEventListener("click", generatePalette);
 $("clear-btn").addEventListener("click", clearWords);
 setOnChange(() => { currentRun++; view.hideResults(); });  // Limpiar tambien descarta respuestas en curso
 renderChips();
+view.renderEdgeStrips();
 fetchHealth().then(h => { llmAvailable = Boolean(h.llm_available); }).catch(() => {});
